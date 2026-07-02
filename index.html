@@ -1,0 +1,117 @@
+#!/bin/bash
+
+apt update -y
+apt install apache2 -y
+
+systemctl enable apache2
+systemctl start apache2
+
+AZ=$(curl -s http://169.254.169.254/latest/meta-data/placement/availability-zone)
+
+if [ "$AZ" = "us-east-1a" ]; then
+
+cat > /var/www/html/index.html <<'EOF'
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cloud Portal</title>
+<style>
+body{
+margin:0;
+background:#0f172a;
+font-family:Arial;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+.box{
+background:white;
+padding:40px;
+width:350px;
+border-radius:10px;
+text-align:center;
+}
+button{
+width:100%;
+padding:12px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:5px;
+}
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Cloud Portal</h1>
+<p>EC2 running in us-east-1a</p>
+<input placeholder="Username">
+<input type="password" placeholder="Password">
+<button>Login</button>
+</div>
+</body>
+</html>
+
+EOF
+
+else
+
+cat > /var/www/html/index.html <<'EOF'
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>DevOps Console</title>
+<style>
+body{
+margin:0;
+background:#065f46;
+font-family:Arial;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+.box{
+background:white;
+padding:40px;
+width:350px;
+border-radius:10px;
+text-align:center;
+}
+button{
+width:100%;
+padding:12px;
+background:#16a34a;
+color:white;
+border:none;
+border-radius:5px;
+}
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>DevOps Console</h1>
+<p>EC2 running in us-east-1b</p>
+<input placeholder="Email">
+<input type="password" placeholder="Password">
+<button>Sign In</button>
+</div>
+</body>
+</html>
+
+EOF
+
+fi
